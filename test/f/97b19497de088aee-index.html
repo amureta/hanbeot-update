@@ -57,7 +57,7 @@ h2{margin:4px 0;text-align:center;font-size:27px;line-height:1.3}
 .dim{background:#08080f;color:#b9b9cc}.dim button{background:#1a1a28;color:#d6d6e6}
 
 .st{display:flex;gap:9px;overflow-x:auto;padding:2px}.st button{flex:0 0 92px}.st .t3 img{height:88px;object-fit:cover}
-.vo{display:grid;grid-template-columns:1fr 1fr;gap:9px}.vo button{display:flex;align-items:center;gap:8px;text-align:left;border:4px solid #fff;border-radius:20px;padding:6px 8px;min-height:68px;position:relative}.vo .on{border-color:var(--hot)}.vo span{width:34px;height:34px;border-radius:50%;background:var(--hot);color:#fff;font-size:15px;display:grid;place-content:center;flex:none;padding-left:2px}.vo p{margin:0;font:18px/1.2 Jua}.vo small{display:block;font:14px/1.3 "Gowun Dodum"}.vo em{position:absolute;right:4px;top:-12px;background:#1d7a35;color:#fff;border-radius:9px;font:13px/1.3 Jua;padding:1px 7px}
+.vo{display:grid;grid-template-columns:1fr 1fr;gap:9px}.vo button{display:flex;align-items:center;gap:8px;text-align:left;border:4px solid #fff;border-radius:20px;padding:6px 8px;min-height:68px;position:relative}.six6{grid-auto-flow:column;grid-template-rows:repeat(3,auto)}.six6 button{min-height:58px}.six6 [data-vo='3'] span,.six6 [data-vo='4'] span,.six6 [data-vo='5'] span{background:#c2408a}.six6 span{background:#1f6fd0}.vg{margin:0;padding:9px 12px;text-align:center}.vg b{display:block;font-weight:400}.vg i{font-style:normal}.vg .pb{margin:8px 0 4px}.vg button{min-height:48px;font-size:19px;padding:4px 18px;margin-top:6px;background:var(--ink);color:#fff}.vo .on{border-color:var(--hot)}.vo span{width:34px;height:34px;border-radius:50%;background:var(--hot);color:#fff;font-size:15px;display:grid;place-content:center;flex:none;padding-left:2px}.vo p{margin:0;font:18px/1.2 Jua}.vo small{display:block;font:14px/1.3 "Gowun Dodum"}.vo em{position:absolute;right:4px;top:-12px;background:#1d7a35;color:#fff;border-radius:9px;font:13px/1.3 Jua;padding:1px 7px}
 #st{transform-origin:50% 88.9%;transform:translateX(calc(var(--tx,0)*-9px)) scale(1.05)}
 h2.hb{background:#ffffffe0;border-radius:20px;padding:7px 12px;margin:0}
 .bub button{min-height:46px;font-size:20px;background:var(--hot);color:#fff;border-radius:16px;padding:4px 18px;margin-top:8px}
@@ -145,7 +145,27 @@ function place(){const f=$('#fr');if(!f)return;const W=innerWidth,H=app.clientHe
 /* 신발 앞의 풀도 시간, 날씨, 그림체에 맞춘다 */
 const grass=()=>art('grass',S.bg,scene(),u=>{const g=$('#gs');if(g)g.style.backgroundImage=`url(${u})`});
 addEventListener('resize',()=>place());try{document.fonts.ready.then(place)}catch(e){}
-let mute=false;const speak=t=>{if(!mute)call('speak',t.replace(/<[^>]+>/g,' '))};
+/* 숫자를 우리말로 읽는다: 3시 20분 → 세 시 이십 분, 119 → 일일구 */
+const readNum=(()=>{
+const D='영일이삼사오육칠팔구',U=['','십','백','천'],G=['','만','억','조'],N1=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'],N10=['','열','스물','서른','마흔','쉰','예순','일흔','여든','아흔'];
+const four=n=>{let s='';for(let i=3;i>=0;i--){const d=Math.floor(n/10**i)%10;if(d)s+=(d==1&&i?'':D[d])+U[i]}return s};
+const sino=n=>{if(!n)return'영';let s='';for(let i=3;i>=0;i--){const p=Math.floor(n/10**(4*i))%10000;if(p)s+=(i==1&&p==1&&!s?'':four(p))+G[i]+(i&&n%10**(4*i)?' ':'')}return s};
+const nat=n=>n<1||n>99?sino(n):n==20?'스무':N10[Math.floor(n/10)]+N1[n%10];
+const digits=s=>[...s].map(c=>c=='0'?'공':D[+c]).join('');
+const MON={6:'유',10:'시'},NAT='시간|시|개월|개|명|살|마리|잔|권|대|장|가지|칸|곳|그릇|켤레|병|송이|그루|달|바퀴|걸음|번째|번|판|줄|군데|사람|숟가락|조각';
+return t=>String(t).replace(/(\d),(?=\d{3})/g,'$1')
+ .replace(/\b0\d{1,2}[- ]?\d{3,4}[- ]?\d{4}\b/g,m=>m.split(/[- ]/).map(digits).join(', '))
+ .replace(/(\d{1,2}):(\d{2})(?!\d)/g,(m,h,i)=>nat((+h+11)%12+1)+' 시'+(+i?' '+sino(+i)+' 분':''))
+ .replace(/(?<!\d)1(?:19|12|14|31|10)(?!\d|\s?(?:원|걸음|분|초|개|번째|층|미터|점))/g,digits)
+ .replace(/(\d+)\s?~\s?(\d+)/g,'$1에서 $2')
+ .replace(/-(\d+)(?=\s?도)/g,'영하 $1')
+ .replace(/(\d+)\.(\d+)/g,(m,a,b)=>sino(+a)+' 점 '+digits(b).replace(/공/g,'영')+' ')
+ .replace(/(\d+)\s?월/g,(m,a)=>(MON[+a]||sino(+a))+'월')
+ .replace(new RegExp('(\\d+)\\s?('+NAT+')','g'),(m,a,u)=>(u=='개월'?sino(+a):nat(+a))+' '+u)
+ .replace(/(\d+)\s?%/g,(m,a)=>sino(+a)+' 퍼센트').replace(/(\d+)\s?(?:km|킬로)/gi,(m,a)=>sino(+a)+' 킬로').replace(/(\d+)\s?m(?![a-z])/gi,(m,a)=>sino(+a)+' 미터')
+ .replace(/(\d+)\s*(?=(원|분|초|일|년|층|학년|반|도|점|미터|주|퍼센트|번지|호)?)/g,(m,a,u)=>a.length>12?digits(a):sino(+a)+(u?' ':/\s$/.test(m)?' ':''))
+ .replace(/ +/g,' ').trim()})();
+let mute=false;const speak=t=>{if(!mute)call('speak',readNum(t.replace(/<[^>]+>/g,' ')))};
 let tkAt=0;const said={};const talkBub=(t,quiet)=>{const n=tkAt=Date.now(),b=$('.bub');if(b)b.innerHTML=t;if(quiet||quiet!==0&&n-(said[t]||0)<6e5)return;said[t]=n;speak(t)};
 /* ---- 화면 이동 ---- */
 let screen='home',arg;const stack=[];
@@ -162,13 +182,27 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(b
 /* ---- 첫 설정 ---- */
 const dots=n=>`<div class="dots">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
 /* 목소리: [이름, 느낌, 폰 목소리 번호, 높낮이, 빠르기, 어울리는 나이, 들려줄 말] */
-const VO=[['귀여운 꼬마','높고 또박또박',0,1.55,.95,'아기 유치원',(n,f)=>`안녕, ${n}! 나는 ${f}. 우리 같이 놀자!`],['밝은 친구','신나고 맑은',1,1.35,1,'유치원 초등',(n,f)=>`${n}, 안녕! 나는 ${f}. 오늘도 신나는 하루!`],['씩씩한 친구','힘차고 또렷한',2,1.28,1.02,'유치원 초등',(n,f)=>`${n}! 나는 ${f}. 준비됐어? 출발!`],['장난꾸러기','빠르고 재미있는',3,1.7,1.15,'초등',(n,f)=>`히히! ${n}, 나 ${f}. 나 잡아 봐라!`],['다정한 친구','부드럽고 느린',0,1.08,.88,'초등 중학생',(n,f)=>`${n}, 안녕. 나는 ${f}. 천천히 해도 괜찮아.`],['듬직한 친구','낮고 차분한',2,.92,.92,'중학생 고등학생',(n,f)=>`${n}, 나는 ${f}. 내가 옆에 있을게.`]];
-const tone=()=>{const v=VO[S.vo==null?1:S.vo]||VO[1],k=((S.cfg&&S.cfg.rate)||.95)/.95;call('tone',v[2],v[3],+(v[4]*k).toFixed(2))};
-const voUI=()=>{const g=S.birth?stage(S.birth,NOW()):'유치원',c=S.vo==null?1:S.vo;return`<div class="vo">${VO.map((v,i)=>`<button class="${i==c?'on':''}" data-vo="${i}"><span>▶</span><p>${v[0]}<small>${v[1]}</small></p>${v[5].split(' ').includes(g)?'<em>추천</em>':''}</button>`).join('')}</div><p class="nt sm" style="margin:0" id="vn">눌러서 들어 봐!</p>`};
+/* 이름, 설명, 목소리 번호, 높이, 빠르기, 새 목소리를 받기 전에 쓸 폰 목소리(번호·높이) */
+const VO=[['남자 1','높고 밝게',0,1.36,1,2,1.4],['남자 2','중간 높이',1,1.36,1,2,1.3],['남자 3','조금 낮게',2,1.42,1,2,1.2],['여자 1','높고 맑게',3,1.22,1,1,1.5],['여자 2','중간 높이',4,1.26,1,1,1.35],['여자 3','조금 천천히',5,1.30,.96,0,1.35]];
+const vo=()=>VO[S.vo6]||VO[0],vx=()=>{try{return JSON.parse(call('vox')||'{}')}catch(e){return{}}};
+const tone=()=>{const v=vo(),k=((S.cfg&&S.cfg.rate)||.95)/.95;call('voxTone',v[2],v[3],+(v[4]*k).toFixed(2));call('tone',v[5],v[6],+(.95*k).toFixed(2))};
+const voUI=()=>`<div class="vo six6">${VO.map((v,i)=>`<button class="${v==vo()?'on':''}" data-vo="${i}"><span>▶</span><p>${v[0]}<small>${v[1]}</small></p></button>`).join('')}</div><div class="nt sm vg" id="vg"></div>`;
+/* 새 목소리 받기: 폰이 받는 만큼 알려 준다 */
+const VT={off:'인터넷이 안 돼. 이어서 받을 수 있어.',bad:'잘 안 됐어. 조금 뒤에 다시 해 보자.',room:'폰에 자리가 모자라. 어른에게 말해 줘. (빈 자리 약 330MB)',stop:'잠깐 멈췄어. 이어서 받을 수 있어.'};
+let vend='',vask=0;
+function vg(){const g=$('#vg');if(!g)return;const v=vx(),b=(t,f)=>{const e=document.createElement('button');e.textContent=t;e.onclick=f;g.append(e)};
+ if(!A.vox||!v.can){g.textContent='눌러서 들어 봐!';return}
+ if(v.busy){g.innerHTML=`<b>${v.step=='open'?'목소리를 풀고 있어':'새 목소리를 받는 중'} <i id="vp">${v.pct}%</i></b><div class="pb"><i style="width:${v.pct}%"></i></div>`;if(v.step!='open')b('멈추기',()=>call('voxStop'));return}
+ if(v.on){g.textContent='눌러서 들어 봐! 컴퓨터가 만든 목소리야.';return}
+ g.innerHTML=`<b>${vend?VT[vend]:v.broken?'목소리에 문제가 생겼어.':vask?'지금은 와이파이가 아니야. 요금이 나올 수 있으니 어른에게 물어봐!':'지금은 맛보기야. 받으면 이 목소리로 말해!'}</b>`;
+ b(v.broken?'다시 해 보기':vask?'그래도 받기':vend?'이어서 받기':'새 목소리 받기 (약 130MB)',()=>{const n=vx();if(!n.wifi&&!vask&&!n.broken){vask=1;return vg()}vask=0;vend='';call('awake',true);call('voxGet');setTimeout(vg,60)})}
+function voz(k,p){if(k=='get'||k=='open'){const g=$('#vp');if(!g||k=='open'&&p==0)return vg();g.textContent=p+'%';$('#vg .pb i').style.width=p+'%';return}
+ call('awake',false);vend=k=='ok'?'':k;vg();if(k!='ok')return;noVoice=false;tone();if($('#vg'))speak(`우와, 새 목소리다! 나는 ${S.friend||'네 친구'}. 이 목소리 어때?`);else if(calm())talkBub('새 목소리를 다 받았어!<br>내 목소리 어때?',0)}
+let smp=null;const taste=i=>{if(smp)smp.pause();const a=smp=new Audio('v/'+i+'.mp3');a.onplaying=()=>mouth(1);a.onended=a.onpause=()=>{if(smp==a||a.ended)mouth(0)};a.play().catch(()=>0)};
 let tab=0;
 const cell=(k,v,n,c,on_)=>`<button class="t3 ${on_?'on':''}" data-set="${k}" data-v="${v}"><i style="background-image:url(img/t/${k=='hair'?'h':'f'}-${v}.webp)"></i>${n}</button>`;
 const decoUI=()=>`<div class="tabs">${['머리','옷','목소리'].map((t,i)=>`<button class="${i==tab?'on':''}" data-tab="${i}">${t}</button>`).join('')}</div>`+(tab==2?voUI():`<div class="g3">${tab?TOPS.map(([v,n])=>cell('top',v,n,'bd',topOf(S.look)==v)).join(''):HAIRS.map(([v,n])=>cell('hair',v,n,'hd',hairOf(S.look)==v)).join('')}</div>`);
-function bindDeco(redraw){on('[data-tab]',e=>{tab=+e.dataset.tab;redraw()});on('[data-vo]',e=>{S.vo=+e.dataset.vo;save();document.querySelectorAll('[data-vo]').forEach(x=>x.classList.toggle('on',x==e));tone();speak(VO[S.vo][6](ya(S.name||'친구'),S.friend?j(S.friend,'이야','야'):'네 친구야'));hop();if(noVoice)$('#vn').textContent='이 폰에는 한국어 목소리가 없어. 어른에게 말해 줘!'});on('[data-set]',e=>{S.look[e.dataset.set]=e.dataset.v;save();redraw();hop(['spin','hop','cheer'][Math.floor(Math.random()*3)])})}
+function bindDeco(redraw){on('[data-tab]',e=>{tab=+e.dataset.tab;redraw()});vg();on('[data-vo]',e=>{const i=S.vo6=+e.dataset.vo;save();document.querySelectorAll('[data-vo]').forEach(x=>x.classList.toggle('on',x==e));tone();if(vx().on||!A.vox)speak(`${ya(S.name||'친구')}, 안녕! 나는 ${S.friend?j(S.friend,'이야','야'):'네 친구야'}. 나랑 같이 놀자!`);else{call('stop');taste(i)}hop()});on('[data-set]',e=>{S.look[e.dataset.set]=e.dataset.v;save();redraw();hop(['spin','hop','cheer'][Math.floor(Math.random()*3)])})}
 const shuffle=()=>{const r=L=>L[Math.floor(Math.random()*L.length)][0],o=hairOf(S.look)+topOf(S.look);do S.look={hair:r(HAIRS),top:r(TOPS)};while(S.look.hair+S.look.top==o);save()};
 const bday=()=>{const[y,m,d]=['#y','#m','#d'].map(s=>+$(s).value),t=new Date(y,m-1,d);return y>1900&&t.getFullYear()==y&&t.getMonth()==m-1&&t.getDate()==d&&t<=NOW()?ymd(t):''};
 function setup(){const s=S.step;
@@ -410,5 +444,5 @@ V.ring=ring;function ring(){const i=S.cfg&&S.cfg.items[call('ringing')];paint(`<
 setInterval(()=>{if(S.step<7||document.hidden)return;if(screen=='home'&&!app.classList.contains('open')&&Date.now()-cheer>6000){const i=current(),k=(i?i.id:'-')+scene();if(k!=sceneWas){sceneWas=k;draw()}}},15000);
 Stage.init();if(S.cfg&&S.step>=6)arm();tone();call('cap',S.vmax);if(S.step>=6)rules();{const p=(call('power')||'').split(',');if(p.length==2)bat={p:+p[0],c:+p[1]}}</script><script src="test.js"></script><script>
 draw();
-{const u=upI(),t=u.undone?'새 내용에 문제가 있어서<br>전 모습으로 돌아왔어.':S.news_?`나 새로워졌어!<br><small>${esc(S.news_)}</small>`:'';if(S.news_){delete S.news_;save()}if(t&&S.step==7)setTimeout(()=>{if(calm()){talkBub(t);hop(u.undone?'hop':'heart')}},1500);setTimeout(()=>{if(!window.bootErr)call('fine')},1200)}
+{const u=upI(),t=u.undone?'새 내용에 문제가 있어서<br>전 모습으로 돌아왔어.':S.news_?`나 새로워졌어!<br><small>${esc(S.news_)}</small>`:'';if(S.news_){delete S.news_;save()}if(t&&S.step==7)setTimeout(()=>{if(calm()){talkBub(t);hop(u.undone?'hop':'heart')}},1500);setTimeout(()=>{if(!window.bootErr)call('fine')},1200);{const v=vx();if(S.step==7&&v.can&&!v.on&&!v.busy&&!S.vask)setTimeout(()=>{if(!calm())return;S.vask=1;save();talkBub('새 목소리 여섯 개가 왔어!<br><button id="vgo">들어 보러 가기</button>');const b=$('#vgo');if(b)b.onclick=()=>{tab=2;V.dt2=0;go('deco')}},t?6500:1800)}}
 </script></body></html>

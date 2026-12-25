@@ -1,8 +1,8 @@
 {
 "app": "com.kongi.friend.test",
-"web": 4,
-"min": 2,
-"note": "밍이 훨씬 자연스럽게 움직이고, 문자에 번호 칸이 생겼어요",
+"web": 5,
+"min": 3,
+"note": "새 목소리 여섯 개가 왔어요",
 "files": [
 [
 "art.js",
@@ -866,7 +866,19 @@
 ],
 [
 "index.html",
-"ce4bf301c5d28590df2215ea93fc585ca411b801d1f02ac5f1337f1a01a3a747"
+"97b19497de088aeec83ce12986d68bd377858243fe48e2eba9538a75f4231557"
+],
+[
+"lic/onnxruntime.txt",
+"2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+],
+[
+"lic/sherpa-onnx.txt",
+"cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+],
+[
+"lic/voice.txt",
+"82334ddf05cff4a96f575a8dbc66baa0ab8d64c68cb34a1a921a0a8c65a796aa"
 ],
 [
 "lock.js",
@@ -946,7 +958,41 @@
 ],
 [
 "v.json",
-"d1e4c18b699b4701fde1c63362b7c3f31eb1ab19f40001906e896cccbf58e997"
+"632fe307629994f6f62c4e4d6a5f4388cd79192a800551e04aa3e3d6ec2ff066"
+],
+[
+"v/0.mp3",
+"6a1215f7040b8aff1a5602098dedcbedae65a23f3f2d7045185b56bf2cea416a"
+],
+[
+"v/1.mp3",
+"bf0a93ba574bf98d91cf673a39c192412c92d23e168fc9f7001b9cd5a484cba9"
+],
+[
+"v/2.mp3",
+"df59227d19f2fe1495631839b9ffbebbed71146636606179cfe06f58ec139cd3"
+],
+[
+"v/3.mp3",
+"51cba2e28f5948027a3d7b196f3d9ac0658fa85082df85f0a7598f0f066197fb"
+],
+[
+"v/4.mp3",
+"0cde0acdec5b0e58458cb0369f35ace9d8efab15c93a2938651a33a8b7490213"
+],
+[
+"v/5.mp3",
+"5acddd2443803ba356e0f27a93cd3deec68dd9483eb9a6012c201e645b5b1902"
+],
+[
+"voice6.bin",
+"46340f528ec12e897264bf43701a820c1c5a4a6405ccf53143a560e9b46612df"
 ]
-]
+],
+"apk": {
+"code": 3,
+"file": "app-3.apk",
+"sha": "af2f6d149a29f1e1063a8bddff25ae042ed6a307b363784ba022ceb8c3d4a144",
+"note": "새 목소리 여섯 개가 왔어요"
+}
 }
