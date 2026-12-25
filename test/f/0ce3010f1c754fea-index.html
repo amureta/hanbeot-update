@@ -188,14 +188,14 @@ const vo=()=>VO[S.vo6]||VO[0],vx=()=>{try{return JSON.parse(call('vox')||'{}')}c
 const tone=()=>{const v=vo(),k=((S.cfg&&S.cfg.rate)||.95)/.95;call('voxTone',v[2],v[3],+(v[4]*k).toFixed(2));call('tone',v[5],v[6],+(.95*k).toFixed(2))};
 const voUI=()=>`<div class="vo six6">${VO.map((v,i)=>`<button class="${v==vo()?'on':''}" data-vo="${i}"><span>▶</span><p>${v[0]}<small>${v[1]}</small></p></button>`).join('')}</div><div class="nt sm vg" id="vg"></div>`;
 /* 새 목소리 받기: 폰이 받는 만큼 알려 준다 */
-const VT={off:'인터넷이 안 돼. 이어서 받을 수 있어.',bad:'잘 안 됐어. 조금 뒤에 다시 해 보자.',room:'폰에 자리가 모자라. 어른에게 말해 줘. (빈 자리 약 330MB)',stop:'잠깐 멈췄어. 이어서 받을 수 있어.'};
+const VT={off:'인터넷이 안 돼. 이어서 받을 수 있어.',bad:'잘 안 됐어. 조금 뒤에 다시 해 보자.',room:'폰에 자리가 모자라. 어른에게 말해 줘. (빈 자리 약 360MB)',stop:'잠깐 멈췄어. 이어서 받을 수 있어.'};
 let vend='',vask=0;
 function vg(){const g=$('#vg');if(!g)return;const v=vx(),b=(t,f)=>{const e=document.createElement('button');e.textContent=t;e.onclick=f;g.append(e)};
  if(!A.vox||!v.can){g.textContent='눌러서 들어 봐!';return}
  if(v.busy){g.innerHTML=`<b>${v.step=='open'?'목소리를 풀고 있어':'새 목소리를 받는 중'} <i id="vp">${v.pct}%</i></b><div class="pb"><i style="width:${v.pct}%"></i></div>`;if(v.step!='open')b('멈추기',()=>call('voxStop'));return}
  if(v.on){g.textContent='눌러서 들어 봐! 컴퓨터가 만든 목소리야.';return}
- g.innerHTML=`<b>${vend?VT[vend]:v.broken?'목소리에 문제가 생겼어.':vask?'지금은 와이파이가 아니야. 요금이 나올 수 있으니 어른에게 물어봐!':'지금은 맛보기야. 받으면 이 목소리로 말해!'}</b>`;
- b(v.broken?'다시 해 보기':vask?'그래도 받기':vend?'이어서 받기':'새 목소리 받기 (약 130MB)',()=>{const n=vx();if(!n.wifi&&!vask&&!n.broken){vask=1;return vg()}vask=0;vend='';call('awake',true);call('voxGet');setTimeout(vg,60)})}
+ g.innerHTML=`<b>${vend?VT[vend]:v.broken?'목소리에 문제가 생겼어.'+(v.why?`<br><small style="opacity:.7;word-break:break-all">${esc(v.why)}</small>`:''):vask?'지금은 와이파이가 아니야. 요금이 나올 수 있으니 어른에게 물어봐!':'지금은 맛보기야. 받으면 이 목소리로 말해!'}</b>`;
+ b(v.broken?'다시 해 보기':vask?'그래도 받기':vend?'이어서 받기':'새 목소리 받기 (약 140MB)',()=>{const n=vx();if(!n.wifi&&!vask&&!n.broken){vask=1;return vg()}vask=0;vend='';call('awake',true);call('voxGet');setTimeout(vg,60)})}
 function voz(k,p){if(k=='get'||k=='open'){const g=$('#vp');if(!g||k=='open'&&p==0)return vg();g.textContent=p+'%';$('#vg .pb i').style.width=p+'%';return}
  call('awake',false);vend=k=='ok'?'':k;vg();if(k!='ok')return;noVoice=false;tone();if($('#vg'))speak(`우와, 새 목소리다! 나는 ${S.friend||'네 친구'}. 이 목소리 어때?`);else if(calm())talkBub('새 목소리를 다 받았어!<br>내 목소리 어때?',0)}
 let smp=null;const taste=i=>{if(smp)smp.pause();const a=smp=new Audio('v/'+i+'.mp3');a.onplaying=()=>mouth(1);a.onended=a.onpause=()=>{if(smp==a||a.ended)mouth(0)};a.play().catch(()=>0)};
@@ -427,10 +427,13 @@ function upd(k,a,n,of){if(screen!='update')return;const t=$('#ut'),b=$('#ub'),m=
  if(k=='same'){t.textContent='지금이 제일 새것이야!';m.textContent=ver()}
  if(k=='get'){t.textContent=a=='app'?'새 앱을 받는 중…':'새로운 걸 받는 중…';b.firstChild.style.width=Math.round(n/of*100)+'%';m.textContent='끝날 때까지 기다려 줘'}
  if(k=='web'){S.news_=a||' ';save();t.textContent='다 받았어! 이제 바꿀게';m.textContent='';call('keep',JSON.stringify(S));setTimeout(()=>call('useNew'),900)}
- if(k=='app'){t.textContent='새 앱이 왔어!';m.innerHTML=(a?esc(a)+'<br>':'')+'어른과 함께 눌러 주세요. 지금까지 정한 것은 그대로 남아요.';btn('설치하기',()=>{if(call('install')===false)m.innerHTML='<b>이 출처 허용</b>을 켜고 돌아와서<br>‘설치하기’를 다시 눌러 주세요.'})}
- if(k=='stop'){t.textContent='설치를 멈췄어';m.textContent='하고 싶을 때 다시 눌러 줘.';btn('설치하기',()=>call('install'))}
+ if(k=='app'){t.textContent='새 앱이 왔어!';m.innerHTML=(a?esc(a)+'<br>':'')+'어른과 함께 눌러 주세요. 지금까지 정한 것은 그대로 남아요.';btn('설치하기',putApp);byWeb()}
+ if(k=='stop'){t.textContent='설치를 멈췄어';m.textContent='하고 싶을 때 다시 눌러 줘.';btn('설치하기',putApp);byWeb()}
  if(k=='off'){t.textContent='인터넷이 안 돼';m.textContent='와이파이나 데이터를 켜고 다시 해 보자.';btn('다시 하기',draw)}
- if(k=='bad'){t.textContent='지금은 받을 수 없어';m.textContent='조금 뒤에 다시 해 보자.';btn('다시 하기',draw)}}
+ if(k=='bad'){const f=/^설치 /.test(a||'');t.textContent=f?'설치가 안 됐어':'지금은 받을 수 없어';m.innerHTML=(f?'폰이 설치를 막았을 수 있어요. 어른이 아래 ‘다른 방법’을 눌러 주세요.':'조금 뒤에 다시 해 보자.')+(a?`<br><small style="opacity:.7;word-break:break-all">${esc(a)}</small>`:'');btn('다시 하기',draw);byWeb()}}
+/* 설치: 허용을 켜고 돌아오면 이어서 한다. 앱에서 안 되면 인터넷 앱으로 받는다 */
+function putApp(){V.ins=call('install')===false;const m=$('#un');if(m)m.innerHTML=V.ins?'<b>이 출처 허용</b>을 켜고 돌아오면<br>이어서 설치해요.':'설치 창을 여는 중이에요…'}
+function byWeb(){if(!A.byWeb||$('#bw'))return;const b=document.createElement('button');b.id='bw';b.textContent='다른 방법으로 받기';b.onclick=()=>{$('#un').innerHTML='인터넷 앱에서 받은 <b>app.apk</b>를 눌러 주세요. 지금 앱은 지우지 마세요.';call('byWeb')};$('#ok').after(b)}
 /* ---- 폰에서 부르는 것 ---- */
 const again=()=>{const e=$('.scroll'),y=e?e.scrollTop:0;draw();if($('.scroll'))$('.scroll').scrollTop=y};
 function perm(){if(S.step==6||['adm','need'].includes(screen))again();else if(['letter','steps'].includes(screen))draw();else if(screen.startsWith('h_'))askSpot()}
@@ -439,7 +442,7 @@ let noVoice=false;function voice(ok){noVoice=ok===false;tone()}
 function recEnd(n){V.rec=0;if(screen=='letter'){draw();if(n){$('#rt').innerHTML='편지가 됐어! 들어 봐.';call('hear',n)}}}
 function heardOut(){}
 function openTab(){if(S.step==7)home()}
-function resume(){if(S.step==6)return again();if(S.step<7)return;weather();if(Date.now()-hAt<2500)return;if(['adm','need'].includes(screen))return again();if(['timer','stars'].includes(screen))return home();if(screen=='update')return;if(screen=='money')return draw();if(S.mon.on){const p=takePays(),v=mBal(S.mon.L).v;if((p.out||p.in)&&call('ringing')<0&&!current()){home();talkBub(`${p.out?won(p.out)+' 썼구나!':`용돈 ${won(p.in)}이<br>들어왔어!`}${v==null?'':`<br>남은 용돈은 ${won(v)}이야.`}`);if(!p.out)hop();return}}if(call('ringing')>=0){screen='ring';draw();return}if(screen=='home'||screen=='ring')home()}
+function resume(){if(S.step==6)return again();if(S.step<7)return;weather();if(Date.now()-hAt<2500)return;if(['adm','need'].includes(screen))return again();if(['timer','stars'].includes(screen))return home();if(screen=='update'){if(V.ins){V.ins=0;if(call('may')===false)$('#un').innerHTML='아직 허용이 꺼져 있어요. ‘설치하기’를 눌러 켜 주세요.';else putApp()}return}if(screen=='money')return draw();if(S.mon.on){const p=takePays(),v=mBal(S.mon.L).v;if((p.out||p.in)&&call('ringing')<0&&!current()){home();talkBub(`${p.out?won(p.out)+' 썼구나!':`용돈 ${won(p.in)}이<br>들어왔어!`}${v==null?'':`<br>남은 용돈은 ${won(v)}이야.`}`);if(!p.out)hop();return}}if(call('ringing')>=0){screen='ring';draw();return}if(screen=='home'||screen=='ring')home()}
 V.ring=ring;function ring(){const i=S.cfg&&S.cfg.items[call('ringing')];paint(`<div class="bub">좋은 아침, ${esc(ya(S.name))}!<br>일어날 시간이야!</div><div class="mid">${pal(i?i.cos:'wake','joy',{loop:['stretch','wave','hop']})}</div><button class="go" id="ok">일어났어!</button>`);$('#ok').onclick=()=>{call('hush');if(i)finish(i);else home()};hop()}
 setInterval(()=>{if(S.step<7||document.hidden)return;if(screen=='home'&&!app.classList.contains('open')&&Date.now()-cheer>6000){const i=current(),k=(i?i.id:'-')+scene();if(k!=sceneWas){sceneWas=k;draw()}}},15000);
 Stage.init();if(S.cfg&&S.step>=6)arm();tone();call('cap',S.vmax);if(S.step>=6)rules();{const p=(call('power')||'').split(',');if(p.length==2)bat={p:+p[0],c:+p[1]}}</script><script src="test.js"></script><script>

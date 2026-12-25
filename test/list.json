@@ -1,7 +1,7 @@
 {
 "app": "com.kongi.friend.test",
-"web": 5,
-"min": 3,
+"web": 6,
+"min": 4,
 "note": "새 목소리 여섯 개가 왔어요",
 "files": [
 [
@@ -866,7 +866,7 @@
 ],
 [
 "index.html",
-"97b19497de088aeec83ce12986d68bd377858243fe48e2eba9538a75f4231557"
+"0ce3010f1c754feaa3b1bb32b8c7fac420665d412b45c6dac80e386fab701ae5"
 ],
 [
 "lic/onnxruntime.txt",
@@ -958,7 +958,7 @@
 ],
 [
 "v.json",
-"632fe307629994f6f62c4e4d6a5f4388cd79192a800551e04aa3e3d6ec2ff066"
+"0de43dc047f584bb9dbeb12af78aa38b7fdf014062508506f3cac4476ff91017"
 ],
 [
 "v/0.mp3",
@@ -990,9 +990,9 @@
 ]
 ],
 "apk": {
-"code": 3,
-"file": "app-3.apk",
-"sha": "af2f6d149a29f1e1063a8bddff25ae042ed6a307b363784ba022ceb8c3d4a144",
+"code": 4,
+"file": "app-4.apk",
+"sha": "edc13fc167049312dec6ce36ea061190e2ae2d8a22a271e20ff11f2694b73fd0",
 "note": "새 목소리 여섯 개가 왔어요"
 }
 }
