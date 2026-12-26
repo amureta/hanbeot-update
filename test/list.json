@@ -1,8 +1,8 @@
 {
 "app": "com.kongi.friend.test",
-"web": 6,
+"web": 7,
 "min": 4,
-"note": "새 목소리 여섯 개가 왔어요",
+"note": "문자 보내기가 쉬워졌어요",
 "files": [
 [
 "art.js",
@@ -866,7 +866,7 @@
 ],
 [
 "index.html",
-"0ce3010f1c754feaa3b1bb32b8c7fac420665d412b45c6dac80e386fab701ae5"
+"eb6bd95abcf66ede8b2d16b5292e326a3f34afe8082f3d24a6c7e510269ef086"
 ],
 [
 "lic/onnxruntime.txt",
@@ -958,7 +958,7 @@
 ],
 [
 "v.json",
-"0de43dc047f584bb9dbeb12af78aa38b7fdf014062508506f3cac4476ff91017"
+"49e68c4d44f9297c341439aca3206a799e9bdb3b38c7f3b8fe2d812016bbfa04"
 ],
 [
 "v/0.mp3",
@@ -992,7 +992,7 @@
 "apk": {
 "code": 4,
 "file": "app-4.apk",
-"sha": "edc13fc167049312dec6ce36ea061190e2ae2d8a22a271e20ff11f2694b73fd0",
-"note": "새 목소리 여섯 개가 왔어요"
+"sha": "9aea5512558fd7370d87e939f64170c5d26409fbd20a04eac777caea939cdaa8",
+"note": "문자 보내기가 쉬워졌어요"
 }
 }
