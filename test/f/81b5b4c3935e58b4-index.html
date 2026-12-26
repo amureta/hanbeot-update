@@ -40,7 +40,7 @@ h2{margin:4px 0;text-align:center;font-size:27px;line-height:1.3}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.t3{padding:6px;font-size:16px;border:4px solid #fff;border-radius:20px;min-height:0}.t3.on{border-color:var(--hot)}.t3 img,.t3 i{display:block;width:100%;height:78px;object-fit:contain;background:#dcebf7 no-repeat;border-radius:12px;margin-bottom:4px}.t3 i{background-size:cover;background-position:center}.pb{height:18px;border-radius:9px;background:#e4e0ea;overflow:hidden;margin:14px 0 6px}.pb i{display:block;height:100%;width:0;background:var(--hot);border-radius:9px;transition:width .3s}
 /* 친구 메뉴 */
 #menu{width:min(48vw,216px);display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,1.1vh,10px)}#menu>*{opacity:0;transform:translateX(40px) scale(.9);transition:opacity .22s,transform .38s cubic-bezier(.3,1.4,.5,1);transition-delay:calc(var(--n)*45ms)}.open #menu>*{opacity:1;transform:none}#app:not(.open) #menu{visibility:hidden}
-.m{display:flex;align-items:center;gap:10px;width:100%;min-height:clamp(48px,8vh,64px);padding:6px 12px;border-radius:20px;font-size:clamp(19px,5.2vw,23px);text-align:left;box-shadow:0 3px 0 #0002}.m svg,.m img{width:34px;height:34px;flex:none}.m.on{background:#ffe27a}.m.big{min-height:clamp(56px,10vh,80px);font-size:clamp(21px,5.8vw,26px)}.m.big svg{width:40px;height:40px}
+.m{display:flex;align-items:center;gap:10px;width:100%;min-height:clamp(48px,8vh,64px);padding:6px 12px;border-radius:20px;font-size:clamp(19px,5.2vw,23px);text-align:left;box-shadow:0 3px 0 #0002}.m svg,.m img{width:34px;height:34px;flex:none}.m.on{background:#ffe27a}.ap button{overflow-wrap:anywhere;font-size:14px}.m.kd{line-height:1.15}.m.kd small{display:block;font-size:14px;opacity:.75}.m.big{min-height:clamp(56px,10vh,80px);font-size:clamp(21px,5.8vw,26px)}.m.big svg{width:40px;height:40px}
 .x{align-self:flex-end;min-height:46px;border-radius:18px;padding:4px 18px;font-size:19px;background:var(--ink);color:#fff}.x.lo{background:#fff;color:var(--ink);font-size:17px;padding:4px 12px}.rw{display:flex;justify-content:flex-end;gap:6px}.rw .x{padding:4px 13px;font-size:17px}
 .pan{background:#fff;border-radius:24px;padding:13px 11px;box-shadow:0 3px 0 #0002;text-align:center;font-size:16px}.pan>b{display:block;font:22px Jua;margin-bottom:8px}.lv{display:flex;flex-direction:column-reverse;gap:6px;align-items:center;margin:10px 0}.lv i{width:70%;height:15px;border-radius:9px;background:#e4e0ea}.lv .on{background:var(--hot)}.pan .pmb{width:100%;min-height:58px;border-radius:18px;background:var(--ink);color:#fff;font-size:24px}
 .ap{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:min(46vh,380px);overflow:auto}.ap button{border-radius:18px;padding:7px 2px;font-size:15px;line-height:1.15;background:#f2f0f6;min-height:82px;overflow:hidden}.ap img{display:block;width:44px;height:44px;margin:0 auto 4px}
@@ -75,6 +75,7 @@ h2.hb{background:#ffffffe0;border-radius:20px;padding:7px 12px;margin:0}
 #ts{position:fixed;inset:0;z-index:70;background:#f3f0f8;color:#2a1b3d;overflow:auto;padding:14px 16px 40px;font:17px/1.45 "Gowun Dodum"}#ts .tb{position:sticky;top:-14px;display:flex;justify-content:space-between;align-items:center;background:#f3f0f8;padding:12px 0 8px;font:24px Jua;z-index:1}#ts .tb button{background:#2a1b3d;color:#fff;font-size:19px;min-height:48px;padding:4px 18px}
 #ts h4{font:20px Jua;margin:18px 0 6px}#ts p{margin:4px 0 8px}#ts .tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ts .tg.g3{grid-template-columns:repeat(3,1fr)}#ts .tg button,#ts .tl button{background:#fff;border:3px solid #fff;border-radius:16px;min-height:54px;font-size:17px;line-height:1.2;padding:4px 6px;color:#2a1b3d}#ts .on{border-color:#ef522b!important}
 #ts .tl{display:grid;gap:8px}#ts .tl button{text-align:left;padding:4px 16px}#ts .tl .on::after{content:" ✓";color:#17612b}#ts .te{background:#ffe1da;color:#a62c0f;padding:8px 12px;border-radius:12px}
+#ts .tw{display:grid;grid-template-columns:1fr 104px;gap:8px}#ts .tw [data-q]{text-align:center;padding:4px;background:#e4dff0;border-color:#e4dff0}
 </style></head><body><div id="app"></div>
 <script>window.addEventListener("error",e=>{window.bootErr=(e.message||"")+" "+(e.lineno||"")});</script>
 <script src="look.js"></script><script src="lock.js"></script><script src="art.js"></script><script src="plan.js"></script><script src="ming.js"></script><script src="play.js"></script>
@@ -241,12 +242,12 @@ const missing=()=>NEED().filter(x=>!okK(x[0])),SET={home:'정하기',finger:'등
 const needUI=()=>{const L=missing(),n=NEED().length-L.length;return L.length?`<p class="sec">허용할 것 ${L.length}개</p><div class="card li">${L.map(([k,a,b,c])=>`<div class="pm"><p>${a}${c?' <span class="must">꼭 필요</span>':''}<small>${b}</small></p><button data-ask="${k}">${SET[k]||'허용'}</button></div>`).join('')}</div>${L.some(x=>['usage','float','guard','sms','pay'].includes(x[0]))?`<div class="card li"><div class="pm"><p>막혔다고 나오면<small>앱 정보에서 오른쪽 위 점 세 개를 누르고 ‘제한된 설정 허용’을 누른 뒤 다시 허용해 주세요</small></p><button class="al" data-fx="info">앱 정보</button></div></div>`:''}${n?`<p class="note">${n}개는 이미 허용했어요.</p>`:''}`:`<div class="card li"><div class="pm"><p>필요한 것을 모두 허용했어요<small>${n}개를 허용했어요</small></p><b>✓</b></div></div>`};
 /* 보호자 폰에 QR로 보여 줄 이 폰의 소식 */
 function news(){const J=k=>{try{return JSON.parse(call(k)||'[]')}catch(e){return[]}},all=[...S.apps,...(S.study?[S.study]:[])],used={};takePays();if(okK('usage'))for(const x of all){const u=call('usedMin',x[1]);if(u>=0)used[pkg(x[1])]=u}const sh=x=>[x[0].trim(),shortC(x[1])];
- return{at:Date.now(),apps:J('apps').map(sh),used,bl:J('blocked').slice(-10).map(x=>({n:x.n,t:x.t})),need:missing().filter(x=>x[0]!='home').map(x=>x[1]),mon:mSend(S.mon.L),cur:{apps:S.apps.map(sh),study:S.study?sh(S.study):null,limits:S.limits,vmax:S.vmax,g:{block:S.g.block?1:0,auto:S.g.auto?1:0,bat:S.g.bat?1:0,quiet:S.g.quiet?1:0,finger:S.g.finger?1:0},tags:S.tags}}}
+ return{at:Date.now(),apps:J('apps').map(sh),used,bl:J('blocked').slice(-10).map(x=>({n:x.n,t:x.t})),need:missing().filter(x=>x[0]!='home').map(x=>x[1]),mon:mSend(S.mon.L),cur:{apps:(S.ga?S.apps:S.apps.slice(0,30)).map(sh),study:S.study?sh(S.study):null,limits:S.limits,vmax:S.vmax,g:{block:S.g.block?1:0,auto:S.g.auto?1:0,bat:S.g.bat?1:0,quiet:S.g.quiet?1:0,finger:S.g.finger?1:0},tags:S.tags}}}
 const nums=()=>[...people().map(x=>x.t),...((S.cfg&&S.cfg.guards)||[]).map(g=>g.num)].map(n=>(n||'').replace(/\D/g,''));
 /* 앱이 닫혀 있을 때 폰이 할 일도 알 수 있게 정한 것을 넘긴다 */
 function rules(){const b=((S.cfg&&S.cfg.guards)||[]).find(g=>g.u)||((S.cfg&&S.cfg.guards)||[])[0]||main();call('rules',JSON.stringify({name:pet(S.name||'아이'),boss:b?b.num||b.t:'',allow:nums(),block:!!S.g.block,auto:!!S.g.auto,bat:!!S.g.bat,quiet:!!S.g.quiet,limits:S.limits,money:!!S.mon.on}));call('look',hairOf(S.look))}
 /* 보호자 폰에서 정한 것을 이 폰에 적용한다. 보낸 칸만 바꾼다 */
-function setPh(p){if(!p)return;const lg=x=>[x[0],longC(x[1])];if(p.apps)S.apps=p.apps.map(lg);if(p.study!==undefined)S.study=p.study?lg(p.study):null;if(p.limits)S.limits=Object.assign({},p.limits);if(p.vmax){S.vmax=p.vmax;call('cap',S.vmax)}if(p.tags)S.tags=p.tags.slice();
+function setPh(p){if(!p)return;const lg=x=>[x[0],longC(x[1])];if(p.apps){S.apps=p.apps.map(lg);S.ga=1;APPS=null}if(p.study!==undefined)S.study=p.study?lg(p.study):null;if(p.limits)S.limits=Object.assign({},p.limits);if(p.vmax){S.vmax=p.vmax;call('cap',S.vmax)}if(p.tags)S.tags=p.tags.slice();
  if(p.g)for(const k of['block','auto','bat','quiet','finger','dream'])if(p.g[k]!==undefined)S.g[k]=p.g[k]?1:0;if(p.fam)S.fam=[...p.fam.map(x=>({n:x.n,t:x.t,p:1})),...S.fam.filter(x=>!x.p&&!p.fam.some(y=>y.t.replace(/\D/g,'')==x.t.replace(/\D/g,'')))]}
 function bindAdm(){on('[data-ask]',e=>{const k=e.dataset.ask;S.asked=S.asked||{};if(k=='home')call('settings',true);else if(['bat','bri','quiet','usage','float','pay','finger','nfc','dream'].includes(k))call('fix',k);else if(k=='guard')call('ask',k);else if(S.asked[k])call('appInfo');else{S.asked[k]=1;save();call('ask',k)}});on('[data-fx]',e=>{const k=e.dataset.fx;if(k=='info')call('appInfo');else call('fix',k)})}
 /* ---- 제한 풀기 ---- */
@@ -286,6 +287,26 @@ const tapPal=()=>{if(app.classList.contains('open'))MN.shut();else{call('buzz','
 /* ---- 친구를 누르면 나오는 메뉴 ---- */
 let mT,typed='',way='code',lit=false;
 let ghost=0;const still_=()=>{ghost=performance.now()+380};for(const k of['click','pointerdown'])document.addEventListener(k,e=>{if(performance.now()<ghost){e.preventDefault();e.stopImmediatePropagation()}},true);
+/* ---- 내 앱: 폰에 있는 앱을 종류로 나눈다 ----
+   종류는 폰이 알려 주는 분류(0 게임, 1 소리, 2 영상, 3 그림, 4 연락, 6 지도, 7 일)와 앱 이름으로 정하고, 어른이 바꾼 것(S.kd)이 먼저다 */
+Object.assign(I,{k_game:v_('<path d="M7 6.500h10a5.500 5.500 0 0 1 5.400 6.500l-.7 3.700a2.700 2.700 0 0 1-4.700 1.200L15.200 16H8.800L7 17.900a2.700 2.700 0 0 1-4.700-1.200L1.600 13A5.500 5.500 0 0 1 7 6.500z" fill="#6b3fc0"/><path d="M7.500 9v4.500M5.250 11.250h4.500" stroke="#fff" stroke-width="1.900" stroke-linecap="round"/><circle cx="15.200" cy="12.600" r="1.300" fill="#ffd34d"/><circle cx="17.900" cy="10" r="1.300" fill="#ff8a72"/>'),k_learn:I.book,k_tv:v_('<rect x="2" y="4.500" width="20" height="15" rx="4" fill="#d42a2a"/><path d="m10 8.700 5.700 3.300L10 15.300z" fill="#fff"/>'),k_pic:v_('<rect x="2.500" y="4" width="19" height="16" rx="3.500" fill="#1d7a35"/><circle cx="8.300" cy="9.300" r="2" fill="#ffd34d"/><path d="m4.500 17.500 5-5 3.500 3.200 3-2.700 3.500 4.500z" fill="#fff"/>'),k_tool:v_('<rect x="4" y="2" width="16" height="20" rx="3.500" fill="#1c5fa8"/><rect x="7" y="5" width="10" height="4" rx="1.200" fill="#d9efff"/><path d="M8.200 12.500h.1M12 12.500h.1M15.800 12.500h.1M8.200 17.500h.1M12 17.500h.1M15.800 17.500h.1" stroke="#fff" stroke-width="2.700" stroke-linecap="round"/>'),k_talk:v_('<path d="M3 4h18a1.500 1.500 0 0 1 1.500 1.500v10A1.500 1.500 0 0 1 21 17h-8l-5 4.500V17H3a1.500 1.500 0 0 1-1.500-1.500v-10A1.500 1.500 0 0 1 3 4z" fill="#b86a00"/><path d="M7.500 10.500h.1M12 10.500h.1M16.500 10.500h.1" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/>'),k_etc:I.app});
+const KD=[['game','게임','무슨 게임 할까?'],['learn','배우기','뭘 배워 볼까?'],['tv','영상·음악','뭘 보고 들을까?'],['pic','사진·그림','뭘 찍고 그릴까?'],['tool','도구','어떤 게 필요해?'],['talk','연락','누구랑 이야기할까?'],['etc','그 밖에','어떤 걸 열까?']];
+function kindOf(x){const p=pkg(x[1]),n=x[0],c=x[2],o=S.kd&&S.kd[p];if(o)return o;const P=e=>e.test(p),N=e=>e.test(n);
+ if(P(/youtube|netflix|tving|pooq|disney|watcha|iloen|genie|spotify|\.music|samsung\.android\.video|twitch|sooplive|laftel|podcast/)||N(/유튜브|넷플릭스|뮤직|멜론/))return'tv';
+ if(c===0)return'game';
+ if(P(/camera|gallery|\.photos|snapcorp|b612|sec\.penup|sketch|paint/)||N(/카메라|갤러리|사진|그림|색칠|스케치/))return'pic';
+ if(P(/calculator|clockpackage|deskclock|calendar|app\.notes|app\.reminder|voicenote|soundrecorder|weather|compass|translate|papago|nmap|net\.daum\.android\.map|apps\.maps|myfiles|apps\.nbu\.files/)||N(/계산기|시계|캘린더|달력|^(메모|노트)|날씨|나침반|지도|번역|파파고|녹음/))return'tool';
+ if(P(/kakao\.talk|messaging|dialer|contacts|line\.android|telegram|whatsapp|discord|instagram|facebook|snapchat|musically|twitter|kidsnote/)||N(/^(전화|메시지|연락처)$|키즈노트/))return'talk';
+ if(P(/duolingo|khanacademy|scratch|\.ebs|education|dictionary/)||N(/한글|영어|수학|국어|과학|산수|구구단|파닉스|알파벳|코딩|학습|공부|배우|유치원|초등|교육|동화|그림책|독서|받아쓰기|사전|키즈|아이들|EBS|듀오링고|핑크퐁|뽀로로|주니어|쥬니버|타요|콩순이/i))return'learn';
+ return{1:'tv',2:'tv',3:'pic',4:'talk',6:'tool',7:'tool',8:'tool'}[c]||'etc'}
+/* 어른이 고르기 전에도 저절로 보여 줄 앱: 게임, 배우기, 폰에 있는 순한 도구. 인터넷·스토어·은행·연락·보통 유튜브는 어른이 골라야 나온다 */
+const NOAPP=/vending|samsungapps|game\.gamehome|gamingservices|play\.games|kidshome|chrome|sbrowser|browser|firefox|emmx|whale|opera|brave|duckduckgo|quicksearchbox|settings|bank|toss|spay|wallet|pay\b|kidsnote|openai|anthropic|bard|gemini|copilot/i,SOFT=/^com\.(sec\.android\.app\.(popupcalculator|clockpackage|camera|voicenote)|samsung\.android\.(app\.notes|calendar)|sec\.android\.gallery3d|google\.android\.(calculator|deskclock|calendar|apps\.youtube\.kids))$/;
+const soft=x=>{const p=pkg(x[1]);if(SOFT.test(p))return true;if(NOAPP.test(p)||/은행|뱅크|증권|페이$|카드$/.test(x[0]))return false;const k=kindOf(x);return k=='game'||k=='learn'||k=='tv'&&/키즈|핑크퐁|뽀로로|주니어/.test(x[0])};
+let APPS=null;
+/* 지금 폰에 있는 앱으로 '내 앱'을 새로 맞춘다. 보호자 폰에서 골라 보냈으면(S.ga) 그것만 */
+function mine(){let L;try{L=JSON.parse(call('apps')||'[]')}catch(e){L=[]}if(!L.length)return false;APPS=L;if(!S.av){S.av={};for(const x of S.apps)S.av[pkg(x[1])]=1}
+ const was=JSON.stringify(S.apps),of=c=>L.find(x=>x[1]==c)||L.find(x=>pkg(x[1])==pkg(c));S.apps=S.ga?S.apps.map(x=>of(x[1])).filter(Boolean):L.filter(x=>{const o=S.av[pkg(x[1])];return o===undefined?soft(x):o});
+ if(was==JSON.stringify(S.apps))return false;save();return true}
 const MN={
  put(h,ms){const m=$('#menu');if(!m)return;m.innerHTML=h;[...m.children].forEach((e,i)=>e.style.setProperty('--n',i));m.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{MN.wait();MN.tap(e.dataset.k,e)});MN.ms=ms||25000;MN.wait()},
  wait(){clearTimeout(mT);mT=setTimeout(()=>{if(screen=='home'&&app.classList.contains('open'))MN.shut(1)},MN.ms)},
@@ -294,7 +315,11 @@ const MN={
  shut(q){still_();clearTimeout(mT);app.classList.remove('open');Stage.menu();if(V.peek){V.peek=0;mute=true;draw();mute=false}else if($('#top')){$('#top').innerHTML=hello()}},
  main(){MN.at='main';if(!S.tip){S.tip=1;save()}const L=[['app','내 앱'],['book','공부하기'],['play','같이 하기'],['chat','대화하기'],...(S.mon.on?[['won','용돈']]:[]),['set','설정']];MN.list(L,L.length<5?'big':'','<button class="x" data-k="x">다 됐어</button>')},
  set(){MN.at='set';MN.list([['vol','소리'],['sun','화면 밝기'],['lamp','손전등'],['deco','꾸미기'],['up','업데이트'],['qr','소식 보내기'],['lock','권한 해제 요청']],'','<button class="x" data-k="b">뒤로</button>')},
- back(){if(MN.at=='main')MN.shut();else if(['set','app','chat'].includes(MN.at)){MN.main();talkBub('뭐 해 줄까?')}else MN.tap('set')},
+ /* 종류 고르기 → 앱 고르기 */
+ kinds(){MN.at='app';MN.kd=null;const G=KD.map(k=>[k,S.apps.filter(x=>kindOf(x)==k[0]).length]).filter(g=>g[1]);if(!G.length)return MN.put('<div class="pan"><b>내 앱</b>아직 앱이 없어요.<br>어른이 골라 줄 수 있어요.</div><button class="x" data-k="b">뒤로</button>');
+  MN.put(G.map(([k,n])=>`<button class="m kd" data-k="kind" data-n="${k[0]}">${I['k_'+k[0]]}<span>${k[1]}<small>${n}개</small></span></button>`).join('')+'<button class="x" data-k="b">뒤로</button>')},
+ kind(k){const d=KD.find(x=>x[0]==k),L=S.apps.filter(x=>kindOf(x)==k);if(!d||!L.length)return MN.kinds();MN.at='kind';MN.kd=k;MN.put(`<div class="pan"><b>${d[1]}</b><div class="ap">${L.map(x=>`<button data-k="a" data-n="${esc(x[1])}"><img alt="" src="${esc(call('icon',x[1])||'')}">${esc(x[0].trim())}</button>`).join('')}</div></div><button class="x" data-k="app">뒤로</button>`,45000);const a=$('.ap');if(a)a.addEventListener('scroll',MN.wait,{passive:true})},
+ back(){if(MN.at=='kind')return MN.tap('app');if(MN.at=='main')MN.shut();else if(['set','app','chat'].includes(MN.at)){MN.main();talkBub('뭐 해 줄까?')}else MN.tap('set')},
  step(k,n,val){MN.at='step';MN.put(`<div class="pan"><b>${n}</b><button class="pmb" data-k="${k}+">${k=='v'?'크게':'밝게'}</button><div class="lv">${[1,2,3,4,5].map(i=>`<i class="${i<=val?'on':''}"></i>`).join('')}</div><button class="pmb" data-k="${k}-">${k=='v'?'작게':'어둡게'}</button></div><button class="x" data-k="set">뒤로</button>`);MN.val=val},
  move(d,lo){const v=Math.max(lo,Math.min(5,MN.val+d));MN.val=v;document.querySelectorAll('.lv i').forEach((e,i)=>e.classList.toggle('on',i<v));return v},
  keys:()=>`<div class="pin">${'<i></i>'.repeat(6)}</div><div class="pk">${[1,2,3,4,5,6,7,8,9,'',0,'<'].map(n=>n===''?'<span></span>':`<button data-k="d" data-n="${n}" aria-label="${n=='<'?'지우기':n}">${n=='<'?'←':n}</button>`).join('')}</div>`,
@@ -306,8 +331,9 @@ const MN={
  fill(){document.querySelectorAll('.pin i').forEach((e,i)=>{e.textContent=typed[i]?(way=='pw'?'●':typed[i]):'';e.classList.toggle('on',i<typed.length)})},
  tap(k,e){
   if(k=='x')MN.shut();else if(k=='b'){MN.main();talkBub('뭐 해 줄까?')}
-  else if(k=='app'){MN.at='app';MN.put(`<div class="pan"><b>내 앱</b>${S.apps.length?`<div class="ap">${S.apps.map((x,i)=>`<button data-k="a" data-n="${i}"><img alt="" src="${esc(call('icon',x[1])||'')}">${esc(x[0].trim())}</button>`).join('')}</div>`:'아직 앱이 없어요.<br>보호자 폰에서 골라 줄 수 있어요.'}</div><button class="x" data-k="b">뒤로</button>`);talkBub(S.apps.length?'어떤 걸 열까?':'아직 앱이 없어.<br>어른에게 부탁해 볼까?')}
-  else if(k=='a')run(S.apps[+e.dataset.n],esc(S.apps[+e.dataset.n][0].trim())+' 열어 줄게!');
+  else if(k=='app'){if(!APPS)mine();else setTimeout(()=>{if(mine()&&app.classList.contains('open')&&MN.at=='app')MN.kinds()},350);MN.kinds();talkBub(S.apps.length?'어떤 걸 할까?':'아직 앱이 없어.<br>어른에게 부탁해 볼까?')}
+  else if(k=='kind'){MN.kind(e.dataset.n);const d=KD.find(x=>x[0]==MN.kd);if(d)talkBub(d[2])}
+  else if(k=='a'){const x=S.apps.find(y=>y[1]==e.dataset.n);if(x)run(x,esc(x[0].trim())+' 열어 줄게!')}
   else if(k=='play'){go('play')}else if(k=='won')go('money');else if(k=='finger')call('askFinger')
   else if(k=='book'){if(S.study)run(S.study,'좋아, 같이 공부하자!');else talkBub('공부 앱은 준비하고 있어.<br>조금만 기다려 줘!')}
   else if(k=='chat'){MN.at='chat';MN.put(`<div class="pan"><b>대화하기</b><button class="mic" data-k="mic" aria-label="말하기">${I.mic}</button>눌러서 말해 줘</div><button class="x" data-k="b">뒤로</button>`);talkBub('나한테 말해 봐!<br><small>‘엄마한테 전화해 줘’, ‘오늘 비 와?’</small>')}
@@ -354,6 +380,7 @@ function obey(t){t=(t||'').trim();const say=x=>{if(!app.classList.contains('open
  if(h(/뭐 ?(해야|하지|할)|할 ?일|다음/)){const L=dayItems(S.cfg,ymd(d)),m=d.getHours()*60+d.getMinutes(),i=current()||L.find(x=>mins(x.t)>m);return say(i?`${esc(whenN(i.n))}이야!<br><small>${talk(i.t)}</small>`:'오늘 할 일은 다 했어!<br>푹 쉬자.')}
  if(h(/사진.*(찍|찰칵)/))return picture();if(h(/사진/))return call('open','pic');
  if(h(/양치|이 ?닦|칫솔/))return go('timer','teeth');if(h(/손.*씻/))return go('timer','hands');if(h(/정리|치우/))return go('timer','tidy');
+ if(h(/게임/)&&S.apps.some(x=>kindOf(x)=='game')){if(!app.classList.contains('open'))MN.open();MN.kind('game');return say('무슨 게임 할까?')}
  if(h(/놀자|게임|별 ?받|심심/))return go('stars');if(h(/걸음|얼마나 걸/))return go('steps');if(h(/편지|녹음/))return go('letter');
  if(S.mon.on&&h(/용돈|돈.*(얼마|남)|얼마 남/))return go('money');if(h(/꾸미|옷|머리/)){tab=h(/옷/)?1:0;V.dt2=0;return go('deco')}
  const a=S.apps.find(x=>t.includes(x[0].trim()));if(a)return run(a,esc(a[0].trim())+' 열어 줄게!');if(h(/공부/)&&S.study)return run(S.study,'좋아, 같이 공부하자!');

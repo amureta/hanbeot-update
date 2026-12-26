@@ -1,8 +1,8 @@
 {
 "app": "com.kongi.friend.test",
-"web": 9,
-"min": 4,
-"note": "받은 문자 단추를 따로 두었어요",
+"web": 10,
+"min": 5,
+"note": "내 앱을 종류로 나누었어요",
 "files": [
 [
 "art.js",
@@ -866,7 +866,7 @@
 ],
 [
 "index.html",
-"cd52e593d0164080c45fa24c3423f29b5c0720904607a19158198491f1618200"
+"81b5b4c3935e58b41beba075282fedb8aa41c2476edebee408387e39a15ce24b"
 ],
 [
 "lic/onnxruntime.txt",
@@ -954,11 +954,11 @@
 ],
 [
 "test.js",
-"82cb451e70acc3b118c15ec3d1080e7f9ddf3470b7123c4bdbaca45332d77d6e"
+"4cdbef7cceb3d858d228e69411ff6c76351a33095dd0fc4b9018480fd5b128df"
 ],
 [
 "v.json",
-"d368ad43f7fc0af08e4a11b5496d7a1dc3c4e0bbb4dd9926fe9623c4c83f33a5"
+"c2dc87031bebd4d772d3462b156b265e2eed32e54c3a3ffc1307a95de15afb59"
 ],
 [
 "v/0.mp3",
@@ -990,9 +990,9 @@
 ]
 ],
 "apk": {
-"code": 4,
-"file": "app-4.apk",
-"sha": "2b75ce041de9c77803bdfd11bd2a7d38c00838331ec09c9e5a5c7a4df79402b8",
-"note": "받은 문자 단추를 따로 두었어요"
+"code": 5,
+"file": "app-5.apk",
+"sha": "5c109c785d8fec409a26e5b11a057f3f4bb752fc2b83346428a5c53f9ba5f182",
+"note": "내 앱을 종류로 나누었어요"
 }
 }
