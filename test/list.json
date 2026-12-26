@@ -1,8 +1,8 @@
 {
 "app": "com.kongi.friend.test",
-"web": 7,
+"web": 8,
 "min": 4,
-"note": "문자 보내기가 쉬워졌어요",
+"note": "자주 쓰는 말을 고칠 수 있어요",
 "files": [
 [
 "art.js",
@@ -866,7 +866,7 @@
 ],
 [
 "index.html",
-"eb6bd95abcf66ede8b2d16b5292e326a3f34afe8082f3d24a6c7e510269ef086"
+"bbc1cdf0a68aedb33cc0278555cc49cab35b2f107aa486bd060e7e6d3b322d6d"
 ],
 [
 "lic/onnxruntime.txt",
@@ -958,7 +958,7 @@
 ],
 [
 "v.json",
-"49e68c4d44f9297c341439aca3206a799e9bdb3b38c7f3b8fe2d812016bbfa04"
+"b48135b5c9193fa5049b80c85b5744c856a88a706657a4882d135205ea21e9df"
 ],
 [
 "v/0.mp3",
@@ -992,7 +992,7 @@
 "apk": {
 "code": 4,
 "file": "app-4.apk",
-"sha": "9aea5512558fd7370d87e939f64170c5d26409fbd20a04eac777caea939cdaa8",
-"note": "문자 보내기가 쉬워졌어요"
+"sha": "38c36f4abcea5a520fa3adada71e7e7c8321373d8f3b83ad911a6f5de822b9c6",
+"note": "자주 쓰는 말을 고칠 수 있어요"
 }
 }
