@@ -1,8 +1,8 @@
 {
 "app": "com.kongi.friend.test",
-"web": 8,
+"web": 9,
 "min": 4,
-"note": "자주 쓰는 말을 고칠 수 있어요",
+"note": "받은 문자 단추를 따로 두었어요",
 "files": [
 [
 "art.js",
@@ -866,7 +866,7 @@
 ],
 [
 "index.html",
-"bbc1cdf0a68aedb33cc0278555cc49cab35b2f107aa486bd060e7e6d3b322d6d"
+"cd52e593d0164080c45fa24c3423f29b5c0720904607a19158198491f1618200"
 ],
 [
 "lic/onnxruntime.txt",
@@ -958,7 +958,7 @@
 ],
 [
 "v.json",
-"b48135b5c9193fa5049b80c85b5744c856a88a706657a4882d135205ea21e9df"
+"d368ad43f7fc0af08e4a11b5496d7a1dc3c4e0bbb4dd9926fe9623c4c83f33a5"
 ],
 [
 "v/0.mp3",
@@ -992,7 +992,7 @@
 "apk": {
 "code": 4,
 "file": "app-4.apk",
-"sha": "38c36f4abcea5a520fa3adada71e7e7c8321373d8f3b83ad911a6f5de822b9c6",
-"note": "자주 쓰는 말을 고칠 수 있어요"
+"sha": "2b75ce041de9c77803bdfd11bd2a7d38c00838331ec09c9e5a5c7a4df79402b8",
+"note": "받은 문자 단추를 따로 두었어요"
 }
 }
